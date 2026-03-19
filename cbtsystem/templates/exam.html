@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CBT Exam</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f7fa;
+}
+
+/* HEADER */
+.header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+}
+
+/* LEFT SIDE */
+.main {
+    width: 70%;
+    padding: 20px;
+}
+
+/* RIGHT SIDE */
+.sidebar {
+    width: 30%;
+    background: #ecf0f1;
+    padding: 15px;
+}
+
+/* SUBJECT TABS */
+.tabs {
+    margin-bottom: 15px;
+}
+
+.tab {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #bdc3c7;
+    margin-right: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.tab.active {
+    background: #2980b9;
+    color: white;
+}
+
+/* QUESTIONS */
+.subject {
+    display: none;
+}
+
+.subject.active {
+    display: block;
+}
+
+.qbox {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px #ccc;
+}
+
+/* OPTIONS */
+label {
+    display: block;
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* NUMBER GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+
+.num {
+    padding: 10px;
+    background: #bdc3c7;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.num.answered {
+    background: green;
+    color: white;
+}
+
+/* TIMER */
+#timer {
+    font-size: 18px;
+    font-weight: bold;
+    color: yellow;
+}
+
+/* BUTTON */
+button {
+    padding: 12px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    width: 100%;
+    font-size: 16px;
+}
+</style>
+
+<script>
+let totalSeconds = 60 * 60;
+
+function startTimer() {
+    let timer = document.getElementById("timer");
+
+    let interval = setInterval(() => {
+        let m = Math.floor(totalSeconds / 60);
+        let s = totalSeconds % 60;
+
+        timer.innerHTML = m + ":" + (s < 10 ? "0" : "") + s;
+
+        totalSeconds--;
+
+        if (totalSeconds < 0) {
+            clearInterval(interval);
+            alert("Time up!");
+            document.getElementById("examForm").submit();
+        }
+    }, 1000);
+}
+
+function showSubject(subject) {
+    document.querySelectorAll('.subject').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+    document.getElementById(subject).classList.add('active');
+    document.getElementById("tab_" + subject).classList.add('active');
+}
+
+function markAnswered(qid) {
+    document.getElementById("num_" + qid).classList.add("answered");
+}
+</script>
+
+</head>
+
+<body onload="startTimer()">
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <b>Candidate:</b> {{ session['candidate'] }}
+    </div>
+
+    <div id="timer">60:00</div>
+</div>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="main">
+
+<form method="POST" action="/submit_exam" id="examForm">
+
+<!-- SUBJECT TABS -->
+<div class="tabs">
+{% for subject in questions_for_exam.keys() %}
+    <div class="tab" id="tab_{{ subject }}" onclick="showSubject('{{ subject }}')">
+        {{ subject }}
+    </div>
+{% endfor %}
+</div>
+
+<!-- QUESTIONS -->
+{% for subject, questions in questions_for_exam.items() %}
+<div class="subject" id="{{ subject }}">
+
+<h3>{{ subject }}</h3>
+
+{% for q in questions %}
+<div class="qbox">
+
+<p><b>Q{{ loop.index }}:</b> {{ q.question }}</p>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="A" onclick="markAnswered('{{ q.id }}')">
+{{ q.option_a }}
+</label>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="B" onclick="markAnswered('{{ q.id }}')">
+{{ q.option_b }}
+</label>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="C" onclick="markAnswered('{{ q.id }}')">
+{{ q.option_c }}
+</label>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="D" onclick="markAnswered('{{ q.id }}')">
+{{ q.option_d }}
+</label>
+
+</div>
+{% endfor %}
+
+</div>
+{% endfor %}
+
+<button type="submit">Submit Exam</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="sidebar">
+
+<h3>Question Navigator</h3>
+
+{% for subject, questions in questions_for_exam.items() %}
+<b>{{ subject }}</b>
+
+<div class="grid">
+{% for q in questions %}
+<div class="num" id="num_{{ q.id }}">
+    {{ loop.index }}
+</div>
+{% endfor %}
+</div>
+
+<br>
+{% endfor %}
+
+</div>
+
+</div>
+
+<script>
+document.querySelector('.tab').click();
+</script>
+
+</body>
+</html>

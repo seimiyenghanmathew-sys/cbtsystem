@@ -1,0 +1,15 @@
+body{
+font-family:Arial;
+}
+
+.topbar{
+background:#004080;
+color:white;
+padding:10px;
+display:flex;
+justify-content:space-between;
+}
+
+.question-block{
+margin-bottom:20px;
+}

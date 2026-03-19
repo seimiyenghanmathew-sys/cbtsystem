@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<a href="/admin/logout">Logout</a>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Name</th>
+    <th>Reg Number</th>
+    <th>Subjects</th>
+    <th>Receipt</th>
+    <th>Status</th>
+    <th>Login Code</th>
+    <th>Action</th>
+</tr>
+
+{% for c in candidates %}
+<tr>
+    <td>{{ c.fullname }}</td>
+    <td>{{ c.reg_number }}</td>
+    <td>{{ c.subjects }}</td>
+
+    <td>
+        <a href="{{ url_for('static', filename='receipts/' + c.receipt) }}" target="_blank">
+            View Receipt
+        </a>
+    </td>
+
+    <td>{{ c.payment_status }}</td>
+    <td>{{ c.login_code }}</td>
+
+    <td>
+        {% if c.payment_status != "Approved" %}
+        <a href="/approve/{{ c.id }}">Approve</a>
+        {% else %}
+        Approved
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

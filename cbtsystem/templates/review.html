@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Answer Review</title>
+
+</head>
+
+<body style="font-family:Arial">
+
+<h2>Answer Review</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Question</th>
+<th>Your Answer</th>
+<th>Correct Answer</th>
+<th>Status</th>
+</tr>
+
+{% for r in review %}
+
+<tr>
+
+<td>{{r.question}}</td>
+<td>{{r.your_answer}}</td>
+<td>{{r.correct_answer}}</td>
+
+<td>
+
+{% if r.status == "Correct" %}
+
+<span style="color:green">Correct</span>
+
+{% else %}
+
+<span style="color:red">Wrong</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

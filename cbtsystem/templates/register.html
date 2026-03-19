@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Candidate Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:550px;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+padding:12px;
+background:#3498db;
+color:white;
+border:none;
+width:100%;
+font-size:16px;
+cursor:pointer;
+}
+
+.bank{
+background:#f1f1f1;
+padding:10px;
+margin-bottom:15px;
+}
+
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+margin-top:10px;
+margin-bottom:15px;
+}
+
+.subject-grid label{
+background:#f8f8f8;
+padding:6px;
+border-radius:5px;
+font-size:13px;
+cursor:pointer;
+}
+
+.subject-grid input{
+width:auto;
+margin-right:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Candidate Registration</h2>
+
+<div class="bank">
+
+<b>Payment Details</b><br>
+
+Bank Name: OPAY <br>
+Account Name: MATTHEW SEIMIYENGHAN GODSFREE <br>
+Account Number: 8136818190
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Full Name</label>
+<input type="text" name="fullname" required>
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Phone</label>
+<input type="text" name="phone" required>
+
+<!-- SUBJECT SELECTION -->
+
+<h3>Select 3 Subjects (English is compulsory)</h3>
+
+<div class="subject-grid">
+
+<label><input type="checkbox" name="subjects" value="Mathematics">Mathematics</label>
+<label><input type="checkbox" name="subjects" value="Physics">Physics</label>
+<label><input type="checkbox" name="subjects" value="Chemistry">Chemistry</label>
+<label><input type="checkbox" name="subjects" value="Biology">Biology</label>
+<label><input type="checkbox" name="subjects" value="Agricultural Science">Agric</label>
+
+<label><input type="checkbox" name="subjects" value="Economics">Economics</label>
+<label><input type="checkbox" name="subjects" value="Government">Government</label>
+<label><input type="checkbox" name="subjects" value="Literature">Literature</label>
+<label><input type="checkbox" name="subjects" value="Geography">Geography</label>
+<label><input type="checkbox" name="subjects" value="Commerce">Commerce</label>
+
+<label><input type="checkbox" name="subjects" value="Accounting">Accounting</label>
+<label><input type="checkbox" name="subjects" value="CRS">CRS</label>
+<label><input type="checkbox" name="subjects" value="IRS">IRS</label>
+<label><input type="checkbox" name="subjects" value="History">History</label>
+<label><input type="checkbox" name="subjects" value="Civic Education">Civic</label>
+
+<label><input type="checkbox" name="subjects" value="Computer Studies">Computer</label>
+<label><input type="checkbox" name="subjects" value="Technical Drawing">Tech Draw</label>
+<label><input type="checkbox" name="subjects" value="Further Mathematics">Further Maths</label>
+<label><input type="checkbox" name="subjects" value="Food and Nutrition">Food & Nut</label>
+<label><input type="checkbox" name="subjects" value="Home Management">Home Mgt</label>
+
+<label><input type="checkbox" name="subjects" value="French">French</label>
+<label><input type="checkbox" name="subjects" value="Arabic">Arabic</label>
+<label><input type="checkbox" name="subjects" value="Music">Music</label>
+<label><input type="checkbox" name="subjects" value="Fine Arts">Fine Arts</label>
+<label><input type="checkbox" name="subjects" value="Physical Education">PHE</label>
+
+</div>
+
+<label>Upload your 2000 naira Payment Receipt</label>
+<input type="file" name="receipt" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<script>
+
+let limit = 3
+
+document.querySelectorAll('input[name="subjects"]').forEach(cb=>{
+
+cb.addEventListener("change",function(){
+
+let checked = document.querySelectorAll('input[name="subjects"]:checked')
+
+if(checked.length > limit){
+
+alert("You can only select 3 subjects")
+
+this.checked = false
+
+}
+
+})
+
+})
+
+</script>
+
+</body>
+</html>

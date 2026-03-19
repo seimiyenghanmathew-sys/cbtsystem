@@ -1,0 +1,30 @@
+<h2>Welcome {{student[1]}}</h2>
+
+<h3>Payment Status: {{student[5]}}</h3>
+
+{% if student[5] != "Approved" %}
+
+<p>Wait for admin approval.</p>
+
+{% else %}
+
+<h3>Select 3 Subjects</h3>
+
+<form method="POST" action="/exam">
+
+{% for subject in subjects %}
+
+<label>
+<input type="checkbox" name="subjects" value="{{subject}}">
+{{subject}}
+</label><br>
+
+{% endfor %}
+
+<br>
+
+<button type="submit">Start Exam</button>
+
+</form>
+
+{% endif %}

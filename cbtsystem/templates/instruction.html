@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Exam Instructions</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:40px;
+border-radius:10px;
+}
+
+button{
+padding:12px 25px;
+background:#3498db;
+color:white;
+border:none;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Candidate Information</h2>
+
+<p><b>Name:</b> {{candidate.fullname}}</p>
+<p><b>Registration Number:</b> {{candidate.reg_number}}</p>
+<p><b>Email:</b> {{candidate.email}}</p>
+
+<hr>
+
+<h3>Exam Instructions</h3>
+
+<p>Welcome to MASTER LEE Online CBT Mock Examination.</p>
+
+<ol>
+
+<li>The exam lasts for 180 minutes.</li>
+
+<li>You can only take this exam once.</li>
+
+<li>If you want to take the exam again you must register and pay again.</li>
+
+<li>Ensure you have stable internet connection.</li>
+
+</ol>
+
+<a href="/exam">
+
+<button>START EXAM</button>
+
+</a>
+
+</div>
+
+</body>
+</html>
